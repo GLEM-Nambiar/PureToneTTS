@@ -1,61 +1,50 @@
-# How I developed PureToneTTS
+# PureToneTTS design
 
 [← Project overview](README.md)
 
-## What I wanted the voice to do
+## Voice and synthesis
 
-I wanted the voice to sound mechanical, but I still wanted people to understand what it was saying. The B and F-sharp tone is part of that sound. The problem is that too much of it can cover up the speech, especially the consonants.
+PureToneTTS combines procedural speech synthesis with a mechanical B and F-sharp tone. Vowels and consonants remain the main voice; the tonal layer is balanced underneath them.
 
-A lot of the work came from listening to a word, noticing what sounded wrong, and then checking why. Sometimes a consonant was too weak. Sometimes the words did not connect well. Other times, a change made the voice clearer but added clicks.
+Development uses listening comparisons and waveform inspection to check pronunciation, timing, sound balance, and unwanted clicks. Ralph serves as a listening reference. PureToneTTS generates its own audio and does not contain Apple's speech engine or use Ralph recordings to produce speech.
 
-I used Ralph as a listening reference and looked at waveforms to compare timing, pitch, and sound balance. PureToneTTS generates its own audio. It does not contain Apple's speech engine or use Ralph recordings to produce speech.
+## Components
 
-## What I worked on
-
-| Part | What I wanted to improve |
+| Component | Function |
 | --- | --- |
-| Pronunciation | Read words, numbers, and apostrophes correctly, with overrides for words that needed attention. |
-| Voice | Keep the mechanical character while making vowels and consonants easier to recognize. |
-| Transitions | Connect sounds smoothly without losing the beginning or ending of a word. |
-| Expression | Control pacing, pauses, yelling, question stress, and the way questions change pitch. |
-| Desktop interface | Make the settings predictable and provide pronunciation inspection, playback, and export. |
-| iPhone prototype | Reuse the Java engine through TeaVM and JavaScriptCore inside a SwiftUI app. |
+| Pronunciation | Reads words, numbers, and apostrophes, with targeted pronunciation overrides. |
+| Voice | Generates vowels and consonants with adjustable source character. |
+| Transitions | Connects sounds while retaining word beginnings and endings. |
+| Expression | Controls pacing, pauses, yelling, question stress, and question pitch. |
+| Desktop interface | Provides voice settings, pronunciation inspection, playback, and export. |
+| iPhone prototype | Runs the Java engine through TeaVM and JavaScriptCore inside a SwiftUI app. |
 
-## Changes that needed more than one attempt
+## Consonants and transitions
 
-### Making D audible without adding clicks
+Final D needs enough voiced energy and release to remain audible. Abrupt releases can introduce clicks, so later versions preserve continuous voicing and fade the ending smoothly. Consonant strength and transitions are checked together.
 
-The D at the end of some words was barely audible. Increasing its strength helped, but an abrupt ending could create a click. Later versions kept the voiced part continuous and faded the ending more smoothly.
+## Mechanical tone
 
-This was one of the things I had to keep checking: making one sound stronger could create a different problem where it joined the next sound or silence.
+The sound source and vowel resonances have separate controls. Source changes affect the mechanical character, while the resonances distinguish vowels. The B and F-sharp layer is balanced to avoid masking speech.
 
-### Keeping the mechanical sound without muffling the words
+## Speech rate and pauses
 
-The sound source and the vowel resonances have separate controls. This lets me change the mechanical character while keeping the parts of the sound that help distinguish one vowel from another.
+A local words-per-minute section uses the same rate behavior as the main speech-rate control. Outside that section, the main setting applies.
 
-The speech needs to stay in the foreground. The B and F-sharp layer should support that voice instead of covering it.
+Explicit waits use a separate duration in milliseconds. A 2,000-millisecond wait remains that length when speech rate changes.
 
-### Making local speech rate behave like the main control
+## Applied settings
 
-If I set a section to a different words-per-minute value, I want it to behave like the main speech-rate control for that section. An inserted wait is different: if I ask for 2,000 milliseconds, that pause should stay exactly that long.
+The desktop interface captures an applied copy of the settings for background synthesis. Moving a slider during a render does not change the settings used by that render.
 
-The project keeps those instructions separate and includes checks for their timing.
+## OOD vowels
 
-### Applying settings consistently
+An early adjustment replaced UH with UW in words such as "good" and "wood." Version 8.9.4 replaced that experiment with a single vowel using blended UH and UW resonances.
 
-The desktop interface uses an applied copy of the settings when generating speech in the background. That keeps the current render consistent if a slider changes while it is running.
+## Remaining work
 
-### Correcting the OOD vowel experiment
+Intelligibility needs testing with unfamiliar listeners who hear sentences without seeing the text. Transcription results would help identify words and sounds that remain unclear.
 
-Words such as "good" and "wood" needed more vowel presence. I tried replacing UH with UW, but that was not the sound I wanted. The next version combined UH and UW resonances into one vowel instead.
+Some historical measurements have not been repeated for the latest version. See [validation](EVALUATION.md) for the recorded 8.9.14 checks.
 
-I kept both changes in the timeline because they show what I tried and why the following version changed direction.
-
-## What still needs testing
-
-The saved release notes and diagnostic results document the work, but some older measurements have not been repeated for the latest version. The [validation page](EVALUATION.md) explains what was checked in the 8.9.14 package.
-
-My main goal is still for people to understand the speech without captions. To measure that properly, unfamiliar listeners would need to hear sentences without seeing the text and write down what they heard. That would help identify which words and sounds still cause confusion.
-
-The iPhone prototype also needs a native build and testing on a physical device. It is not ready to be presented as an App Store release.
-
+The iPhone prototype still needs a native build and testing on a physical device.

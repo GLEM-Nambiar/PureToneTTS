@@ -1,8 +1,8 @@
-# What was checked in 8.9.14
+# Validation: 8.9.14
 
 [← Project overview](README.md)
 
-These results come from the saved 8.9.14 package. I have included them here to show what was checked at that stage. They are not a new test run for this portfolio update.
+Results below are recorded in the saved 8.9.14 package; they have not been rerun for this documentation revision.
 
 ## Speech and question controls
 
@@ -21,9 +21,8 @@ The build environment was missing the JDK release-symbol files, so that build us
 
 The private package also contains a regression log for the nine reference sentences. It compares them with the previous release and checks waits, local WPM, yelling, question stress, and input limits.
 
-## What these checks do not tell me yet
+## Limits
 
-These checks help confirm that the engine behaves as expected, but they do not tell me how clearly a new listener understands every sentence.
+These checks cover rendering behavior and timing. They do not measure intelligibility for unfamiliar listeners.
 
 The native iPhone build and playback on a physical device have not been verified. The optional JSyn and JG2P integrations were not tested separately in this round.
-
