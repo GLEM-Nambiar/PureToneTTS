@@ -2,7 +2,7 @@
 
 ## Problem and approach
 
-VERSE explores how to build a distinctive robotic voice without losing the cues that make speech understandable. Strong low-frequency energy can mask consonants; heavy smoothing can blur boundaries; abrupt transitions can introduce clicks. Development involved repeated experiments with these competing requirements.
+PureToneTTS explores how to build a distinctive robotic voice without losing the cues that make speech understandable. Strong low-frequency energy can mask consonants; heavy smoothing can blur boundaries; abrupt transitions can introduce clicks. Development involved repeated experiments with these competing requirements.
 
 Reference listening and waveform inspection of classic synthetic speech, including Ralph, informed experiments with phonemes, pitch, timing and spectral balance. The current runtime generates its own audio rather than embedding reference recordings or an Apple speech engine.
 
@@ -38,3 +38,4 @@ The iPhone interface remains a prototype pending an Apple SDK build and device t
 For a portfolio presentation, demonstrate one phrase, inspect its phonemes, compare a source setting, then show a scoped wait and question contour. Explain one successful change and one experiment that needed revision.
 
 [← Project overview](README.md)
+

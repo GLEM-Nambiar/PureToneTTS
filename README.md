@@ -1,8 +1,8 @@
-# PureToneTTS / VERSE
+# PureToneTTS
 
 **An independent, non-neural speech synthesis project by Vivek Nambiar.**
 
-PureToneTTS explores how a distinctive mechanical voice can remain expressive and understandable. The Java engine generates speech procedurally from pronunciation and acoustic rules; VERSE stands for Virtual Electronic Robotic Speech Engine.
+PureToneTTS explores how a distinctive mechanical voice can remain expressive and understandable. The Java engine generates speech procedurally from pronunciation and acoustic rules.
 
 This public repository is a portfolio of the project's development, design decisions, and demonstrations. **The synthesis implementation is private.** Source code, engine binaries, and complete project archives are not distributed here.
 
@@ -76,4 +76,5 @@ Text passes through normalization and pronunciation, then timing and expression 
 This showcase supports a résumé or project portfolio. It is not a peer-reviewed paper. Detailed implementation and build artifacts remain private; visitors can review the documented development and listen to the published outputs.
 
 The public audio and written showcase can be viewed and downloaded. Keeping the engine private protects access to its implementation, not access to these intentionally published examples.
+
 
